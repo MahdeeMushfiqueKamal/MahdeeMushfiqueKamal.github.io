@@ -1,11 +1,11 @@
 title: Mahdee Mushfique Kamal
 author: Mahdee Mushfique Kamal
-email: mmkdhrubo@gmail.com
-description: > 
-  This is the personal website of Mahdee Mushfique Kamal. 
-  I am a Computer Science and Engineering graduate from Bangladesh University of Engineering and Technology (BUET).
-  I am currently working as an AI Engineer at ELELLEM. 
-  This site contains my curriculum vitae, contact information, academic and side projects.
+email: mahdee.m.kamal@gmail.com
+tagline: AI Engineer, Network Science Researcher
+description: >
+  Mahdee Mushfique Kamal, AI Engineer at ELELEM and BUET CSE graduate,
+  researching network science and the science of science.
+url: "https://mahdeemushfiquekamal.github.io"
 
 
 site_config:
@@ -14,7 +14,8 @@ site_config:
   sitemap: true
   search: true
   dark_mode: true
-  portfolio_image: "assets/images/Mahdee_Photo_sq.jpg"
+  portfolio_image: "assets/images/Mahdee_Photo_450.jpg"
+  portfolio_image_webp: "assets/images/Mahdee_Photo_450.webp"
   html_lang: "en"
   navigation:
     - title: CV
@@ -26,14 +27,15 @@ site_config:
 
   social_links:
     twitter: mahdee_kamal
-    github: MahdeeMushfiqeKamal
+    github: MahdeeMushfiqueKamal
     linkedIn: in/mahdee-kamal
+    scholar: vylibLsAAAAJ
+    orcid: 0009-0006-1274-2396
     #youtube: jekyll
   analytics_id: "G-JD3Y9RVBW7"
 
 show_excerpt: true
 
-# url: "" # the base hostname & protocol for your site, e.g. http://example.com
 
 plugins:
   - jekyll-feed

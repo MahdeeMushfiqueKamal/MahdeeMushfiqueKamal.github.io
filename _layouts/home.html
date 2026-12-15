@@ -6,19 +6,28 @@ layout: default
   <div class="row">
     <!-- Profile Image -->
     <div class="col-lg-3 col-md-4 mb-4 text-center">
-      <img
-        src="{{ site.site_config.portfolio_image | relative_url }}"
-        alt="{{ site.site_config.name }}"
-        class="img-fluid profile-image mb-3"
-      />
+      <picture>
+        {%- if site.site_config.portfolio_image_webp %}
+        <source srcset="{{ site.site_config.portfolio_image_webp | relative_url }}" type="image/webp" />
+        {%- endif %}
+        <img
+          src="{{ site.site_config.portfolio_image | relative_url }}"
+          alt="{{ site.site_config.name }}"
+          width="220"
+          height="220"
+          class="img-fluid profile-image mb-3"
+        />
+      </picture>
       <div class="social-links-home">
         {% if site.site_config.social_links.github %}
         <a
           href="https://github.com/{{ site.site_config.social_links.github }}"
           class="btn btn-outline-light btn-sm me-2"
           target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub"
         >
-          <i class="bi bi-github"></i>
+          <i class="bi bi-github" aria-hidden="true"></i>
         </a>
         {% endif %}
         {% if site.site_config.social_links.linkedIn %}
@@ -26,17 +35,43 @@ layout: default
           href="https://linkedin.com/{{ site.site_config.social_links.linkedIn }}"
           class="btn btn-outline-light btn-sm me-2"
           target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
         >
-          <i class="bi bi-linkedin"></i>
+          <i class="bi bi-linkedin" aria-hidden="true"></i>
+        </a>
+        {% endif %}
+        {% if site.site_config.social_links.scholar %}
+        <a
+          href="https://scholar.google.com/citations?user={{ site.site_config.social_links.scholar }}"
+          class="btn btn-outline-light btn-sm me-2"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Google Scholar"
+        >
+          <i class="bi bi-mortarboard-fill" aria-hidden="true"></i>
+        </a>
+        {% endif %}
+        {% if site.site_config.social_links.orcid %}
+        <a
+          href="https://orcid.org/{{ site.site_config.social_links.orcid }}"
+          class="btn btn-outline-light btn-sm me-2"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="ORCID"
+        >
+          <span class="fw-bold" aria-hidden="true">iD</span>
         </a>
         {% endif %}
         {% if site.site_config.social_links.twitter %}
         <a
-          href="https://twitter.com/{{ site.site_config.social_links.twitter }}"
+          href="https://x.com/{{ site.site_config.social_links.twitter }}"
           class="btn btn-outline-light btn-sm me-2"
           target="_blank"
+          rel="noopener noreferrer"
+          aria-label="X (Twitter)"
         >
-          <i class="bi bi-twitter"></i>
+          <i class="bi bi-twitter-x" aria-hidden="true"></i>
         </a>
         {% endif %}
         {% if site.site_config.social_links.facebook %}
@@ -44,16 +79,19 @@ layout: default
           href="https://facebook.com/{{ site.site_config.social_links.facebook }}"
           class="btn btn-outline-light btn-sm me-2"
           target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Facebook"
         >
-          <i class="bi bi-facebook"></i>
+          <i class="bi bi-facebook" aria-hidden="true"></i>
         </a>
         {% endif %}
         {% if site.email %}
         <a
           href="mailto:{{ site.email }}"
           class="btn btn-outline-light btn-sm"
+          aria-label="Email"
         >
-          <i class="bi bi-envelope"></i>
+          <i class="bi bi-envelope" aria-hidden="true"></i>
         </a>
         {% endif %}
       </div>
@@ -61,14 +99,16 @@ layout: default
 
     <!-- About Me Content -->
     <div class="col-lg-9 col-md-8">
-      <h3 class="mb-2">About Me</h3>
+      <h1 class="h2 mb-1">{{ site.site_config.name }}</h1>
+      <p class="text-muted mb-3">{{ site.tagline }}</p>
+      <h2 class="h3 mb-2">About Me</h2>
       <div class="about-text">{{ content }}</div>
     </div>
   </div>
 </section>
 
 <section id="news" class="container py-1">
-  <h3 class="mb-4">News</h3>
+  <h2 class="h3 mb-4">News</h2>
   
   {% assign all_news = site.data.news %}
   {% assign initial_news = all_news | slice: 0, 5 %}

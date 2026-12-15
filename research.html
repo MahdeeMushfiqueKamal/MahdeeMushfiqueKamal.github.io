@@ -1,12 +1,14 @@
 ---
 layout: default
+title: Research
 permalink: research
 ---
 
 <div class="container py-5 mt-4" style="min-height: 100vh">
   <div class="row">
     <div class="col-lg-8 mx-auto">
-      <h3 class="mb-4">Publications</h3>
+      <h1 class="visually-hidden">Research</h1>
+      <h2 class="h3 mb-4">Publications</h2>
 
       {%- if site.data.publications.size > 0 -%} {%- for publication in
       site.data.publications -%}
@@ -32,12 +34,16 @@ permalink: research
 
           <!-- Content -->
           <div class="col-md-9 col-sm-8">
-            <h2 class="h4 mb-2">{{ publication.title | escape }}</h2>
+            <h3 class="h4 mb-2">{{ publication.title | escape }}</h3>
 
             {%- if publication.authors -%}
             <p class="text-muted mb-1">
               {{ publication.authors | normalize_whitespace }}
             </p>
+            {%- endif -%}
+
+            {%- if publication.venue -%}
+            <p class="mb-1"><em>{{ publication.venue }}</em></p>
             {%- endif -%}
 
             <p class="text-muted mb-1">
@@ -66,6 +72,7 @@ permalink: research
                 <a
                   href="{{ link.url }}"
                   target="_blank"
+                  rel="noopener noreferrer"
                   class="me-2 text-muted"
                 >
                   {{ link.title | strip_html | normalize_whitespace}}
@@ -92,7 +99,7 @@ permalink: research
   <!-- Research Projects  -->
   <div class="row">
     <div class="col-lg-8 mx-auto">
-      <h3 class="mb-4">Research Projects</h3>
+      <h2 class="h3 mb-4">Research Projects</h2>
 
       {%- if site.data.research_projects.size > 0 -%} {%- for project in
       site.data.research_projects -%}
@@ -118,12 +125,16 @@ permalink: research
 
           <!-- Content -->
           <div class="col-md-9 col-sm-8">
-            <h2 class="h4 mb-2">{{ project.title | escape }}</h2>
+            <h3 class="h4 mb-2">{{ project.title | escape }}</h3>
 
             {%- if project.authors -%}
             <p class="text-muted mb-1">
               {{ project.authors | normalize_whitespace }}
             </p>
+            {%- endif -%}
+
+            {%- if project.venue -%}
+            <p class="mb-1"><em>{{ project.venue }}</em></p>
             {%- endif -%}
 
             <p class="text-muted mb-1">
@@ -152,6 +163,7 @@ permalink: research
                 <a
                   href="{{ link.url }}"
                   target="_blank"
+                  rel="noopener noreferrer"
                   class="me-2 text-muted"
                 >
                   {{ link.title | strip_html | normalize_whitespace}}

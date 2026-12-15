@@ -3,15 +3,63 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.title %}{{ page.title }} - {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
-  <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 | escape }}">
+  {%- if page.layout == 'home' -%}
+    {%- assign seo_title = site.title | append: ' | ' | append: site.tagline -%}
+  {%- elsif page.title -%}
+    {%- assign seo_title = page.title | append: ' | ' | append: site.title -%}
+  {%- else -%}
+    {%- assign seo_title = site.title -%}
+  {%- endif -%}
+  {%- assign seo_description = page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncatewords: 25 -%}
+  {%- assign seo_url = page.url | replace: 'index.html', '' | absolute_url -%}
+  {%- assign seo_image = site.site_config.portfolio_image | absolute_url -%}
+  <title>{{ seo_title | escape }}</title>
+  <meta name="description" content="{{ seo_description | escape }}">
+  <link rel="canonical" href="{{ seo_url }}">
+  <meta name="theme-color" content="#212529">
+
+  <!-- Open Graph / X -->
+  <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <meta property="og:title" content="{{ seo_title | escape }}">
+  <meta property="og:description" content="{{ seo_description | escape }}">
+  <meta property="og:url" content="{{ seo_url }}">
+  <meta property="og:image" content="{{ seo_image }}">
+  <meta property="og:image:alt" content="{{ site.site_config.name | escape }}">
+  <meta name="twitter:card" content="summary">
+  {%- if site.site_config.social_links.twitter %}
+  <meta name="twitter:site" content="@{{ site.site_config.social_links.twitter }}">
+  {%- endif %}
+
+  {%- if page.layout == 'home' %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": {{ site.site_config.name | jsonify }},
+    "url": {{ site.url | jsonify }},
+    "image": {{ seo_image | jsonify }},
+    "jobTitle": "AI Engineer",
+    "worksFor": { "@type": "Organization", "name": "ELELEM Artificial Intelligence Ltd", "url": "https://www.elelem.ai/" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Bangladesh University of Engineering and Technology" },
+    {%- assign links = site.site_config.social_links -%}
+    {%- assign same_as = "" | split: "" -%}
+    {%- if links.github -%}{%- assign u = "https://github.com/" | append: links.github -%}{%- assign same_as = same_as | push: u -%}{%- endif -%}
+    {%- if links.linkedIn -%}{%- assign u = "https://www.linkedin.com/" | append: links.linkedIn -%}{%- assign same_as = same_as | push: u -%}{%- endif -%}
+    {%- if links.twitter -%}{%- assign u = "https://x.com/" | append: links.twitter -%}{%- assign same_as = same_as | push: u -%}{%- endif -%}
+    {%- if links.scholar -%}{%- assign u = "https://scholar.google.com/citations?user=" | append: links.scholar -%}{%- assign same_as = same_as | push: u -%}{%- endif -%}
+    {%- if links.orcid -%}{%- assign u = "https://orcid.org/" | append: links.orcid -%}{%- assign same_as = same_as | push: u -%}{%- endif %}
+    "sameAs": {{ same_as | jsonify }}
+  }
+  </script>
+  {%- endif %}
 
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
 
   <!-- Bootstrap & Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
   <link href="{{ 'assets/css/default.css' | relative_url }}" rel="stylesheet">
 
@@ -22,6 +70,8 @@
 
   <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="{{ '/assets/title.ico' | relative_url }}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/favicon-32x32.png' | relative_url }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/apple-touch-icon.png' | relative_url }}">
 
   <style>
     .theme-toggle {
@@ -48,15 +98,32 @@
     [data-bs-theme="dark"] .theme-toggle {
       color: #e0e0e0;
     }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 0.5rem;
+      z-index: 2000;
+      padding: 0.5rem 1rem;
+      background: var(--primary-color, #0d6efd);
+      color: #fff;
+      border-radius: 0.375rem;
+    }
+
+    .skip-link:focus {
+      top: 0.5rem;
+    }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
   <!-- Navbar -->
   <nav class="navbar navbar-expand-lg navbar-dark bg-light fixed-top shadow-sm">
     <div class="container">
       <a class="navbar-brand" href="{{ '/' | relative_url }}">{{ site.site_config.name }}</a>
 
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
 
@@ -68,8 +135,8 @@
           </li>
           {% endfor %}
           <li class="nav-item">
-            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-              <i class="bi bi-sun-fill" id="themeIcon"></i>
+            <button class="theme-toggle" id="themeToggle" aria-label="Dark theme" aria-pressed="false">
+              <i class="bi bi-sun-fill" id="themeIcon" aria-hidden="true"></i>
             </button>
           </li>
         </ul>
@@ -78,7 +145,7 @@
   </nav>
 
   <!-- Main -->
-  <main class="pt-5 mt-4">
+  <main id="main-content" class="pt-5 mt-4" tabindex="-1">
     {{ content }}
   </main>
 
@@ -86,6 +153,7 @@
   <footer class="py-3 mt-5">
     <div class="container text-center small">
       &copy; {{ 'now' | date: "%Y" }} {{ site.site_config.name }}. All rights reserved.
+      <br>Last updated: {{ site.time | date: "%B %Y" }}
     </div>
   </footer>
 
@@ -114,6 +182,7 @@
       });
 
       function updateIcon(theme) {
+        themeToggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
         if (theme === 'dark') {
           themeIcon.className = 'bi bi-moon-stars-fill';
         } else {
@@ -131,6 +200,7 @@
         const target = document.querySelector(this.getAttribute("href"));
         if (target) {
           target.scrollIntoView({ behavior: "smooth" });
+          target.focus({ preventScroll: true });
         }
       });
     });

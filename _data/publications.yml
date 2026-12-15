@@ -1,5 +1,18 @@
+- title: "Beginner's Charm: Beginner-Heavy Teams Are Associated With High Scientific Disruption"
+  authors: <b> Mahdee Mushfique Kamal</b>, Raiyan Abdul Baten
+  venue: arXiv preprint (arXiv:2509.10389)
+  date: Sep 2025
+  tag: Scientific-Disruption Science-Of-Science
+  thumbnail: /assets/images/research/scientific_disruption.png
+  details: >
+    The scientific disruption index, which tracks how publications shift focus from prior work, is a key metric in the Science of Science. Large teams, high individual productivity, and distant or international collaborations correlate negatively with disruption, while diversity, new teams, and flat structures correlate positively. This study analyzes additional pre-publication team factors to reveal how team dynamics and external influences shape the success of scientific innovation.
+  links:
+    - title: arXiv
+      url: https://arxiv.org/abs/2509.10389
+
 - title: Generating Scale-Free Caterpillar and Series-Parallel Networks
   authors: <b> Mahdee Mushfique Kamal</b>, Sujoy Das, Md. Saidur Rahman
+  venue: 3rd International Conference on Computing Advancements (ICCA 2024), ACM
   date: June 2025
   tag: Network-Science Graph-Theory
   thumbnail: /assets/images/research/icca2024-11-fig6.jpg

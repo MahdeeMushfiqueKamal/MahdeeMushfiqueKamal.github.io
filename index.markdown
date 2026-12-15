@@ -3,17 +3,19 @@ layout: home
 title: Home
 ---
 
-Hi, I am Mahdee Mushfique Kamal, a recent graduate with a BSc degree in
+Hi, I am Mahdee Mushfique Kamal. I hold a BSc degree in
 Computer Science and Engineering (CSE) from Bangladesh University of
-Engineering and Technology (BUET). I work remotely as a Software Engineer at
+Engineering and Technology (BUET), graduating in 2024. I work remotely as an AI Engineer at
 ELELEM Artificial Intelligence Ltd, where I design and implement large-scale
 AI-powered systems.
-Previously, I served as a Junior Software Engineer at Concured
+Previously, I served as a Junior Data Engineer at Concured
 Ltd, contributing to data-driven solutions and backend systems.
 
 
 
 I am planning to pursue a PhD degree. My interests lie in Network Science, Science of Science and Applied Data Science.
+I am open to PhD positions and research collaborations, so feel free to
+[email me](mailto:{{ site.email }}).
 
 
 

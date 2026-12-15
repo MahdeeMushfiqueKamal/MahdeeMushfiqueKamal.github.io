@@ -7,7 +7,7 @@ layout: default
     <div class="col-lg-8 col-xl-7">
       <!-- Post Header -->
       <header class="mb-5">
-        <h2 class="display-6 mb-3">{{ page.title }}</h2>
+        <h1 class="display-6 mb-3">{{ page.title }}</h1>
 
         <!-- Post Meta -->
         <div class="post-meta mb-4">
@@ -40,19 +40,19 @@ layout: default
         <div class="post-share">
           <h6 class="mb-2">Share this post:</h6>
           <div class="d-flex gap-2">
-            <a href="https://twitter.com/intent/tweet?url={{ page.url | absolute_url | url_encode }}&text={{ page.title | url_encode }}" 
-               target="_blank" 
+            <a href="https://x.com/intent/post?url={{ page.url | absolute_url | url_encode }}&text={{ page.title | url_encode }}" 
+               target="_blank" rel="noopener noreferrer"
                class="btn btn-outline-light btn-sm">
-              <i class="bi bi-twitter"></i> Twitter
+              <i class="bi bi-twitter-x" aria-hidden="true"></i> X
             </a>
             <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url | url_encode }}" 
-               target="_blank" 
+               target="_blank" rel="noopener noreferrer"
                class="btn btn-outline-light btn-sm">
-              <i class="bi bi-linkedin"></i> LinkedIn
+              <i class="bi bi-linkedin" aria-hidden="true"></i> LinkedIn
             </a>
             <a href="mailto:?subject={{ page.title | url_encode }}&body={{ page.url | absolute_url | url_encode }}" 
                class="btn btn-outline-light btn-sm">
-              <i class="bi bi-envelope"></i> Email
+              <i class="bi bi-envelope" aria-hidden="true"></i> Email
             </a>
           </div>
         </div>
