@@ -1,13 +1,6 @@
-- title: Analyzing Pre-Publication Team Level Factors Affecting Scientific Disruption
-  authors: <b> Mahdee Mushfique Kamal</b>, Raiyan Abdul Baten
-  tag: Scientific-Disruption Science-Of-Science
-  thumbnail: /assets/images/research/scientific_disruption.png
-  details: >
-    The scientific disruption index, which tracks how publications shift focus from prior work, is a key metric in the Science of Science. Large teams, high individual productivity, and distant or international collaborations correlate negatively with disruption, while diversity, new teams, and flat structures correlate positively. This study analyzes additional pre-publication team factors to reveal how team dynamics and external influences shape the success of scientific innovation.
-
-
 - title: Power Grid Network Bangladesh - A Complex Network Study
   authors: <b> Mahdee Mushfique Kamal</b>, Mohammad Al-Mahmud, Md. Saidur Rahman
+  venue: Draft
   date: Feb 2025
   tag: Network-Science Centrality-Analysis Network-Robustness
   thumbnail: /assets/images/research/power_grid_thumbnail.png
@@ -21,6 +14,7 @@
 
 - title: AutoLimit - A Practical Bi-Level Approach to Resource Management for SLO-Targeted Microservices
   authors: Hasan Masum, <b> Mahdee Mushfique Kamal</b>
+  venue: Draft
   date: Feb 2025
   tag: SLO, Resource-Management, CPU-Throttle, Memory-Limit
   thumbnail: /assets/images/research/authrottle_diagram.png
@@ -33,6 +27,7 @@
 
 - title: Psychosis Classification using rsfMRI
   authors: Abu Humayed Azim Fahmid, <b> Mahdee Mushfique Kamal</b>
+  venue: Poster
   date: Dec 2024
   tag: Connectome-Convolutional-Neural-Network Psychosis-Classification
   # thumbnail: /assets/images/research/psychosis_classification.png

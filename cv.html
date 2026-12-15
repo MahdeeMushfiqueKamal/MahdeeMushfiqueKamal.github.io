@@ -1,14 +1,16 @@
 ---
 layout: default
+title: CV
+permalink: cv
 ---
 
 <div class="container py-5">
   <div class="row justify-content-center">
     <div class="col-lg-10 col-xl-9">
-      <h2 class="cv-title mb-4 text-center">Curriculum Vitae</h2>
+      <h1 class="h2 cv-title mb-4 text-center">Curriculum Vitae</h1>
 
     <!-- Experience Section -->
-     <h3 class="cv-section-title mb-3">Experience</h3>
+     <h2 class="h3 cv-section-title mb-3">Experience</h2>
       <section class="cv-section mb-5">
         {% for job in site.data.cv.experience %}
         <div class="cv-item mb-2">
@@ -33,7 +35,7 @@ layout: default
       </section>
 
       <!-- Skills Section -->
-       <h3 class="cv-section-title mb-3">Skills</h3>
+       <h2 class="h3 cv-section-title mb-3">Skills</h2>
       <section class="cv-section mb-5">
         <ul class="cv-simple-list">
             {% for skill in site.data.cv.skills %}
@@ -45,7 +47,7 @@ layout: default
       
 
       <!-- Education Section -->
-       <h3 class="cv-section-title mb-2">Education</h3>
+       <h2 class="h3 cv-section-title mb-2">Education</h2>
       <section class="cv-section mb-5">
         {% for edu in site.data.cv.education %}
         <div class="cv-item">
@@ -68,7 +70,7 @@ layout: default
       </section>
 
       <!-- Publications Section -->
-       <h3 class="cv-section-title mb-2">Publications</h3>
+       <h2 class="h3 cv-section-title mb-2">Publications</h2>
       {% if site.data.cv.publications %}
       <section class="cv-section mb-5">
         <ul class="cv-simple-list">
@@ -82,7 +84,7 @@ layout: default
       {% endif %}
 
       <!-- Scholarships Section -->
-       <h3 class="cv-section-title mb-2">Scholarships</h3>
+       <h2 class="h3 cv-section-title mb-2">Scholarships</h2>
       {% if site.data.cv.scholarships %}
       <section class="cv-section mb-5">
         
@@ -95,13 +97,13 @@ layout: default
       {% endif %}
 
       <!-- Achievements Section -->
-       <h3 class="cv-section-title mb-2">Achievements & Leadership</h3>
+       <h2 class="h3 cv-section-title mb-2">Achievements & Leadership</h2>
       <section class="cv-section mb-5">
         <ul class="cv-simple-list">
           {% for achievement in site.data.cv.achievements %}
           <li>
             {% if achievement.link %}
-            <a href="{{ achievement.link }}" target="_blank">{{ achievement.title }}</a>
+            <a href="{{ achievement.link }}" target="_blank" rel="noopener noreferrer">{{ achievement.title }}</a>
             {% else %}
             {{ achievement.title }}
             {% endif %}
@@ -116,7 +118,7 @@ layout: default
       <!-- Certifications Section -->
       {% if site.data.cv.certifications %}
       <section class="cv-section mb-5">
-        <h3 class="cv-section-title mb-2">Certifications</h3>
+        <h2 class="h3 cv-section-title mb-2">Certifications</h2>
         
         <ul class="cv-simple-list">
           {% for cert in site.data.cv.certifications %}
@@ -125,7 +127,7 @@ layout: default
             {% if cert.grade %} (Grade: {{ cert.grade }}){% endif %}
             {% if cert.description %} - {{ cert.description }}{% endif %}
             {% if cert.verify_link %} 
-            <a href="{{ cert.verify_link }}" target="_blank">Verify</a>
+            <a href="{{ cert.verify_link }}" target="_blank" rel="noopener noreferrer">Verify</a>
             {% endif %}
           </li>
           {% endfor %}

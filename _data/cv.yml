@@ -61,6 +61,12 @@ education:
     coursework: ["Object Oriented Programming", "Data Structure & Algorithm I & II", "Algorithm Engineering", "Software Engineering", "Information System Design"]
 
 publications:
+  - authors: "**Mahdee Mushfique Kamal** and Raiyan Abdul Baten"
+    year: 2025
+    title: "Beginner's Charm: Beginner-Heavy Teams Are Associated With High Scientific Disruption"
+    venue: "arXiv (arXiv:2509.10389)"
+    status: "preprint available"
+
   - authors: "**Mahdee Mushfique Kamal**, Sujoy Das, and Md. Saidur Rahman"
     year: 2024
     title: "Generating Scale-Free Caterpillar and Series-Parallel Networks"
