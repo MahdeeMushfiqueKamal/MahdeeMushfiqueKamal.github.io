@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Observing local distribution of short sequences in plant's promoter region using python
-categories: Bioinformatics python
+categories: bioinformatics python
 excerpt: This post demonstrates how to analyze the distribution of short DNA sequences in plant promoter regions using Python, following the methodology of Yamamoto et al. The author reproduces key figures from the original study, focusing on Local Distribution of Short Sequences (LDSS) in *Arabidopsis thaliana* and *Oryza sativa*. The workflow involves building dictionaries to count hexamer occurrences relative to the transcription start site (TSS), visualizing results with matplotlib, and performing peak analysis to identify LDSS-positive hexamers. Code snippets and practical insights are provided, making this a useful guide for bioinformatics and promoter analysis.
 image: assets/images/blog/promoter_output_fig1.png
 ---

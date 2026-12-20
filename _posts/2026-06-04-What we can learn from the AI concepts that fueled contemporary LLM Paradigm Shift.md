@@ -2,7 +2,7 @@
 layout: post
 title: What We Can Learn from the AI Concepts That Fueled the Contemporary LLM Paradigm Shift
 categories: self-reflection
-excerpt: 
+excerpt: What humans can learn from the ideas that made modern LLMs work, from pretraining and fine-tuning to RAG, RLHF, distillation and continual learning, applied to how we learn and grow.
 image: assets/images/blog/human_ai.jpg
 ---
 
