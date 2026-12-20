@@ -4,76 +4,72 @@ title: Blog
 permalink: blog
 ---
 
-<div class="container py-5 mt-4" style="min-height: 100vh;">
-  <div class="row">
-    <div class="col-lg-8 mx-auto">
-      <h1 class="h3 mb-4">Blog Posts</h1>
+<div class="container py-5 mt-2" style="min-height: 100vh;">
+  <div class="row justify-content-center">
+    <div class="col-lg-11 col-xl-10">
+      <header class="blog-header mb-4">
+        <h1 class="h2 mb-2">Blog</h1>
+        <p class="text-muted mb-0">
+          Notes and essays on AI, product management, research and the things I'm learning along the way.
+          <span class="blog-count">{{ site.posts.size }} posts</span>
+        </p>
+      </header>
 
-      {%- if site.posts.size > 0 -%} {%- for post in site.posts -%}
-      <article class="mb-4 pb-4">
-        <div class="row">
-          <!-- Thumbnail -->
-          <div class="col-md-3 col-sm-4 mb-1">
-            {%- if post.image -%}
-            <img
-              src="{{ post.image | relative_url }}"
-              alt="{{ post.title }}"
-              class="img-fluid rounded"
-            />
-            {%- else -%}
-            <div
-              class="bg-light rounded d-flex align-items-center justify-content-center"
-              style="height: 120px"
-            >
-              <i class="bi bi-file-text text-muted" style="font-size: 2rem"></i>
-            </div>
-            {%- endif -%}
-          </div>
+      {%- if site.posts.size > 0 %}
+      <!-- Category filter -->
+      <div class="filter-chips mb-4" role="group" aria-label="Filter posts by category">
+        <button type="button" class="chip active" data-filter="" aria-pressed="true">All</button>
+        {%- assign cats = site.categories | sort -%}
+        {%- for cat in cats %}
+        <button type="button" class="chip" data-filter="{{ cat[0] | escape }}" aria-pressed="false">
+          {{ cat[0] | replace: "-", " " }} <span class="chip-count">{{ cat[1].size }}</span>
+        </button>
+        {%- endfor %}
+      </div>
 
-          <!-- Content -->
-          <div class="col-md-9 col-sm-8">
-            <h2 class="h4 mb-2">
-              <a
-                href="{{ post.url | relative_url }}"
-                class="text-decoration-none"
-              >
-                {{ post.title | escape }}
-              </a>
-            </h2>
-
-            <p class="text-muted mb-3">
-              {{ post.excerpt | strip_html | normalize_whitespace | truncate:
-              200 }}
-            </p>
-
-            <div class="small text-muted d-flex align-items-center flex-wrap">
-              <span class="me-3">
-                <i class="bi bi-calendar3"></i> &nbsp; {%- assign date_format =
-                site.date_format | default: "%B %-d, %Y" -%} {{ post.date |
-                date: date_format }}
-              </span>
-
-              {%- if post.categories.size > 0 -%}
-              <div class="d-flex align-items-center">
-                <i class="bi bi-tags me-1"></i>
-                {%- for category in post.categories -%}
-                <span class="badge bg-secondary me-1">{{ category }}</span>
-                {%- endfor -%}
-              </div>
-              {%- endif -%}
-            </div>
-          </div>
-        </div>
-      </article>
-      {%- endfor -%} {%- else -%}
+      <h2 class="visually-hidden">All posts</h2>
+      <div class="card-grid" id="postGrid">
+        {%- for post in site.posts %}
+        {% include post-card.html post=post %}
+        {%- endfor %}
+      </div>
+      <p class="text-muted mt-4" id="noResults" hidden>No posts in this category yet.</p>
+      {%- else %}
       <div class="text-center py-5">
         <div class="mb-4">
           <i class="bi bi-journal-text display-1 text-muted"></i>
         </div>
-        <h3 class="text-muted">No blog posts yet</h3>
+        <h2 class="h3 text-muted">No blog posts yet</h2>
         <p class="text-muted">Check back later for updates!</p>
       </div>
-      {%- endif -%}
+      {%- endif %}
     </div>
   </div>
 </div>
+
+<script>
+  (function () {
+    var chips = document.querySelectorAll('.filter-chips .chip');
+    var items = document.querySelectorAll('[data-categories]');
+    var noResults = document.getElementById('noResults');
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var filter = chip.getAttribute('data-filter');
+        chips.forEach(function (c) {
+          var on = c === chip;
+          c.classList.toggle('active', on);
+          c.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        var visible = 0;
+        items.forEach(function (el) {
+          var cats = el.getAttribute('data-categories').split('|');
+          var show = !filter || cats.indexOf(filter) !== -1;
+          el.hidden = !show;
+          if (show) visible++;
+        });
+        if (noResults) noResults.hidden = visible > 0;
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,21 @@
+{%- assign post = include.post -%}
+{%- assign summary = post.excerpt | strip_html | normalize_whitespace -%}
+{%- if summary == "" -%}{%- assign summary = post.content | strip_html | normalize_whitespace -%}{%- endif -%}
+<article class="card-tile" data-categories="{{ post.categories | join: '|' | escape }}">
+  {%- assign variant = post.title | size | modulo: 3 %}
+  <div class="card-cover{% unless post.image %} cover-{{ variant }}{% endunless %}">
+    {%- if post.image %}
+    <img src="{{ post.image | relative_url }}" alt="" loading="lazy">
+    {%- else %}
+    {% include network.svg %}
+    {%- endif %}
+  </div>
+  <div class="card-text">
+    <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+    <p>{{ summary | truncatewords: 20 }}</p>
+  </div>
+  <div class="card-foot">
+    <span>{{ post.date | date: "%b %-d, %Y" }}</span>
+    <span>{{ post.categories | join: ", " | replace: "-", " " }}</span>
+  </div>
+</article>

@@ -1,0 +1,15 @@
+{%- assign links = site.site_config.social_links -%}
+<div class="social">
+  {%- if links.github %}
+  <a class="icon-button" href="https://github.com/{{ links.github }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
+  {%- endif %}
+  {%- if links.linkedIn %}
+  <a class="icon-button" href="https://linkedin.com/{{ links.linkedIn }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+  {%- endif %}
+  {%- if links.twitter %}
+  <a class="icon-button" href="https://x.com/{{ links.twitter }}" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
+  {%- endif %}
+  {%- if links.facebook %}
+  <a class="icon-button" href="https://facebook.com/{{ links.facebook }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+  {%- endif %}
+</div>
