@@ -850,3 +850,106 @@ footer {
 .related-posts {
   border-top: 1px solid var(--border-color);
 }
+
+/* ===== Post reading aids ===== */
+.read-progress {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 56px;
+  height: 3px;
+  z-index: 1029; /* just under Bootstrap's fixed navbar (1030) */
+  pointer-events: none;
+}
+
+.read-progress span {
+  display: block;
+  height: 100%;
+  background-color: var(--primary-color);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* Heading anchors */
+.post-content h2,
+.post-content h3,
+.post-content h4 {
+  position: relative;
+}
+
+.heading-anchor {
+  margin-left: 0.4rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 400;
+  opacity: 0;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.post-content h2:hover .heading-anchor,
+.post-content h3:hover .heading-anchor,
+.post-content h4:hover .heading-anchor,
+.heading-anchor:focus-visible {
+  opacity: 1;
+}
+
+.heading-anchor:hover {
+  color: var(--primary-color);
+}
+
+.heading-anchor.copied {
+  opacity: 1;
+  color: var(--primary-color);
+}
+
+.heading-anchor.copied::after {
+  content: "Link copied";
+  margin-left: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+/* Code copy button */
+.post-content div.highlighter-rouge,
+.post-content figure.highlight {
+  position: relative;
+}
+
+.code-copy {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  background-color: var(--background-dark);
+  border: 1px solid var(--border-color);
+  border-radius: 0.375rem;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.post-content div.highlighter-rouge:hover .code-copy,
+.post-content figure.highlight:hover .code-copy,
+.code-copy:focus-visible,
+.code-copy.copied {
+  opacity: 1;
+}
+
+.code-copy:hover,
+.code-copy.copied {
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+@media (hover: none) {
+  .code-copy {
+    opacity: 1;
+  }
+}
