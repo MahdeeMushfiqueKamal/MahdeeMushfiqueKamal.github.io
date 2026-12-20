@@ -5,6 +5,8 @@ layout: default
 {%- assign read_minutes = words | divided_by: 200 -%}
 {%- if read_minutes < 1 -%}{%- assign read_minutes = 1 -%}{%- endif -%}
 
+<div class="read-progress" id="readProgress" aria-hidden="true"><span id="readProgressBar"></span></div>
+
 <div class="container py-5">
   <div class="row" id="postRow">
     <article class="col-lg-8">
@@ -116,49 +118,141 @@ layout: default
 <script>
   (function () {
     var content = document.querySelector('.post-content');
-    var aside = document.getElementById('tocAside');
-    var list = document.getElementById('tocList');
-    var headings = content ? content.querySelectorAll('h2[id], h3[id]') : [];
+    if (!content) return;
 
-    if (headings.length < 2) {
-      aside.remove();
-      document.getElementById('postRow').classList.add('justify-content-center');
-      return;
+    /* ---------- Table of contents ---------- */
+    (function () {
+      var aside = document.getElementById('tocAside');
+      var list = document.getElementById('tocList');
+      var headings = content.querySelectorAll('h2[id], h3[id]');
+
+      if (headings.length < 2) {
+        aside.remove();
+        document.getElementById('postRow').classList.add('justify-content-center');
+        return;
+      }
+
+      var links = {};
+      headings.forEach(function (h) {
+        var li = document.createElement('li');
+        if (h.tagName === 'H3') li.className = 'toc-sub';
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent;
+        li.appendChild(a);
+        list.appendChild(li);
+        links[h.id] = a;
+      });
+
+      var active = null;
+      function setActive(id) {
+        if (active === id) return;
+        if (active && links[active]) links[active].classList.remove('active');
+        active = id;
+        if (links[id]) links[id].classList.add('active');
+      }
+
+      // The current section is the last heading above the reading line.
+      var ticking = false;
+      function update() {
+        ticking = false;
+        var current = headings[0].id;
+        headings.forEach(function (h) {
+          if (h.getBoundingClientRect().top < 140) current = h.id;
+        });
+        setActive(current);
+      }
+      window.addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      }, { passive: true });
+      update();
+    })();
+
+    /* ---------- Heading anchor links ---------- */
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text);
+      }
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      ta.remove();
+      return Promise.resolve();
     }
 
-    var links = {};
-    headings.forEach(function (h) {
-      var li = document.createElement('li');
-      if (h.tagName === 'H3') li.className = 'toc-sub';
+    content.querySelectorAll('h2[id], h3[id], h4[id]').forEach(function (h) {
       var a = document.createElement('a');
+      a.className = 'heading-anchor';
       a.href = '#' + h.id;
-      a.textContent = h.textContent;
-      li.appendChild(a);
-      list.appendChild(li);
-      links[h.id] = a;
+      a.textContent = '#';
+      a.setAttribute('aria-label', 'Copy link to section: ' + h.textContent);
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var url = location.href.split('#')[0] + '#' + h.id;
+        history.replaceState(null, '', '#' + h.id);
+        h.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        copyText(url).then(function () {
+          a.classList.add('copied');
+          setTimeout(function () { a.classList.remove('copied'); }, 1500);
+        });
+      });
+      h.appendChild(a);
     });
 
-    var active = null;
-    function setActive(id) {
-      if (active === id) return;
-      if (active && links[active]) links[active].classList.remove('active');
-      active = id;
-      if (links[id]) links[id].classList.add('active');
-    }
-
-    // The current section is the last heading above the reading line.
-    var ticking = false;
-    function update() {
-      ticking = false;
-      var current = headings[0].id;
-      headings.forEach(function (h) {
-        if (h.getBoundingClientRect().top < 140) current = h.id;
+    /* ---------- Copy buttons on code blocks ---------- */
+    content.querySelectorAll('div.highlighter-rouge, figure.highlight').forEach(function (block) {
+      var code = block.querySelector('pre code') || block.querySelector('pre');
+      if (!code) return;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'code-copy';
+      btn.setAttribute('aria-label', 'Copy code');
+      btn.innerHTML = '<i class="bi bi-clipboard" aria-hidden="true"></i><span>Copy</span>';
+      btn.addEventListener('click', function () {
+        copyText(code.innerText.replace(/\n$/, '')).then(function () {
+          btn.classList.add('copied');
+          btn.innerHTML = '<i class="bi bi-check2" aria-hidden="true"></i><span>Copied</span>';
+          setTimeout(function () {
+            btn.classList.remove('copied');
+            btn.innerHTML = '<i class="bi bi-clipboard" aria-hidden="true"></i><span>Copy</span>';
+          }, 1500);
+        });
       });
-      setActive(current);
-    }
-    window.addEventListener('scroll', function () {
-      if (!ticking) { ticking = true; requestAnimationFrame(update); }
-    }, { passive: true });
-    update();
+      block.appendChild(btn);
+    });
+
+    /* ---------- Reading progress bar ---------- */
+    (function () {
+      var wrap = document.getElementById('readProgress');
+      var bar = document.getElementById('readProgressBar');
+      var nav = document.querySelector('.navbar.fixed-top');
+      var article = content.closest('article');
+      if (!wrap || !bar || !article) return;
+
+      function place() {
+        wrap.style.top = (nav ? nav.offsetHeight : 0) + 'px';
+      }
+
+      var ticking = false;
+      function update() {
+        ticking = false;
+        var rect = article.getBoundingClientRect();
+        var total = article.offsetHeight - window.innerHeight;
+        var progress = total > 0 ? Math.min(Math.max(-rect.top / total, 0), 1) : 1;
+        bar.style.transform = 'scaleX(' + progress + ')';
+      }
+
+      window.addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      }, { passive: true });
+      window.addEventListener('resize', function () { place(); update(); });
+      place();
+      update();
+    })();
   })();
 </script>
