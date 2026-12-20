@@ -953,3 +953,69 @@ footer {
     opacity: 1;
   }
 }
+
+/* Syntax highlighting (Rouge tokens), GitHub-style light/dark palettes */
+[data-bs-theme="light"] {
+  --hl-comment: #6e7781;
+  --hl-keyword: #cf222e;
+  --hl-string: #0a3069;
+  --hl-number: #0550ae;
+  --hl-function: #8250df;
+  --hl-class: #953800;
+  --hl-builtin: #0550ae;
+  --hl-variable: #953800;
+  --hl-tag: #116329;
+  --hl-attr: #0550ae;
+  --hl-deleted-bg: #ffebe9;
+  --hl-inserted-bg: #dafbe1;
+  --hl-error: #82071e;
+}
+
+[data-bs-theme="dark"] {
+  --hl-comment: #8b949e;
+  --hl-keyword: #ff7b72;
+  --hl-string: #a5d6ff;
+  --hl-number: #79c0ff;
+  --hl-function: #d2a8ff;
+  --hl-class: #ffa657;
+  --hl-builtin: #79c0ff;
+  --hl-variable: #ffa657;
+  --hl-tag: #7ee787;
+  --hl-attr: #79c0ff;
+  --hl-deleted-bg: rgba(248, 81, 73, 0.15);
+  --hl-inserted-bg: rgba(46, 160, 67, 0.15);
+  --hl-error: #ffa198;
+}
+
+.highlight .c, .highlight .ch, .highlight .cd, .highlight .cm,
+.highlight .cpf, .highlight .c1, .highlight .cs {
+  color: var(--hl-comment); font-style: italic;
+}
+.highlight .cp { color: var(--hl-keyword); }
+.highlight .k, .highlight .kc, .highlight .kd, .highlight .kn,
+.highlight .kp, .highlight .kr, .highlight .kv, .highlight .ow,
+.highlight .o.k { color: var(--hl-keyword); }
+.highlight .kt { color: var(--hl-class); }
+.highlight .s, .highlight .sa, .highlight .sb, .highlight .sc,
+.highlight .dl, .highlight .sd, .highlight .s2, .highlight .se,
+.highlight .sh, .highlight .si, .highlight .sx, .highlight .sr,
+.highlight .s1, .highlight .ss { color: var(--hl-string); }
+.highlight .m, .highlight .mb, .highlight .mf, .highlight .mh,
+.highlight .mi, .highlight .il, .highlight .mo, .highlight .mx {
+  color: var(--hl-number);
+}
+.highlight .nf, .highlight .fm { color: var(--hl-function); }
+.highlight .nc, .highlight .nn, .highlight .ne, .highlight .nd {
+  color: var(--hl-class);
+}
+.highlight .nb, .highlight .bp, .highlight .no { color: var(--hl-builtin); }
+.highlight .nv, .highlight .vc, .highlight .vg, .highlight .vi,
+.highlight .vm { color: var(--hl-variable); }
+.highlight .nt { color: var(--hl-tag); }
+.highlight .na { color: var(--hl-attr); }
+.highlight .gd { background-color: var(--hl-deleted-bg); }
+.highlight .gi { background-color: var(--hl-inserted-bg); }
+.highlight .gh, .highlight .gu { color: var(--hl-number); font-weight: 600; }
+.highlight .ge { font-style: italic; }
+.highlight .gs { font-weight: 600; }
+.highlight .err { color: var(--hl-error); }
