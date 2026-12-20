@@ -8,12 +8,7 @@ permalink: blog
   <div class="row justify-content-center">
     <div class="col-lg-11 col-xl-10">
       <header class="blog-header mb-4">
-        <div class="d-flex align-items-center justify-content-between gap-3 mb-2">
-          <h1 class="h2 mb-0">Blog</h1>
-          <a class="rss-link" href="{{ '/feed.xml' | relative_url }}" title="Subscribe via RSS">
-            <i class="bi bi-rss-fill" aria-hidden="true"></i> RSS
-          </a>
-        </div>
+        <h1 class="h2 mb-2">Blog</h1>
         <p class="text-muted mb-0">
           Notes and essays on AI, product management, research and the things I'm learning along the way.
           <span class="blog-count">{{ site.posts.size }} posts</span>
@@ -45,6 +40,14 @@ permalink: blog
         {%- endfor %}
       </div>
       <p class="text-muted mt-4" id="noResults" hidden>No posts match your search.</p>
+
+      <!-- Subscribe -->
+      <div class="blog-subscribe mt-5 pt-4">
+        <span class="text-muted">Want new posts in your feed reader?</span>
+        <a class="rss-link" href="{{ '/feed.xml' | relative_url }}">
+          <i class="bi bi-rss-fill" aria-hidden="true"></i> Subscribe via RSS
+        </a>
+      </div>
       {%- else %}
       <div class="text-center py-5">
         <div class="mb-4">

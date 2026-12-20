@@ -712,6 +712,16 @@ footer {
   color: #f26522;
 }
 
+.blog-subscribe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  border-top: 1px solid var(--border-color);
+  font-size: 0.9rem;
+}
+
 .blog-search {
   position: relative;
   max-width: 420px;
