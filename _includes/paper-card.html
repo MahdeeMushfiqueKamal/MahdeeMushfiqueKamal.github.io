@@ -1,0 +1,33 @@
+{%- assign paper = include.paper -%}
+<article class="card-tile">
+  <div class="card-cover card-cover-figure">
+    {%- if paper.thumbnail %}
+    <img src="{{ paper.thumbnail | relative_url }}" alt="" loading="lazy">
+    {%- else %}
+    {% include network.svg %}
+    {%- endif %}
+  </div>
+  <div class="card-text">
+    <h3>{% if paper.links %}<a href="{{ paper.links[0].url }}" target="_blank" rel="noopener noreferrer">{{ paper.title | escape }}</a>{% else %}{{ paper.title | escape }}{% endif %}</h3>
+    <p class="card-authors">{{ paper.authors | normalize_whitespace }}</p>
+    <p>{{ paper.venue }}</p>
+    {%- if include.full %}
+    <details>
+      <summary>Abstract</summary>
+      <p>{{ paper.details | strip_html | normalize_whitespace }}</p>
+    </details>
+    <div class="tags">
+      {%- assign tags = paper.tag | remove: "," | split: " " -%}
+      {%- for tag in tags %}<span class="tag">{{ tag | replace: "-", " " }}</span>{% endfor -%}
+    </div>
+    {%- endif %}
+  </div>
+  <div class="card-foot">
+    <span>{{ paper.date }}</span>
+    <span class="card-links">
+      {%- for link in paper.links %}
+      <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.title | strip | replace: "draft_pdf", "Draft PDF" | replace: "poster", "Poster" }}</a>
+      {%- endfor %}
+    </span>
+  </div>
+</article>
