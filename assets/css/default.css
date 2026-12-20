@@ -88,6 +88,25 @@ footer {
   color: var(--primary-color);
 }
 
+.research-profiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.research-profiles .btn {
+  border-radius: 50px;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid var(--border-color);
+  color: var(--text-light);
+}
+
+.research-profiles .btn:hover {
+  background-color: var(--background-light);
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
 .orcid-icon {
   display: inline-block;
   min-width: 1em;
@@ -112,6 +131,21 @@ footer {
 
 .news-content {
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 575.98px) {
+  .news-item {
+    flex-direction: column;
+    margin-bottom: 0.9rem;
+  }
+
+  .news-date {
+    min-width: 0;
+    margin-right: 0;
+    margin-bottom: 0.15rem;
+  }
 }
 
 

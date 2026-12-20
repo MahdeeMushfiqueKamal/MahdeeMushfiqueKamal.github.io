@@ -12,6 +12,17 @@ permalink: research
         <p class="text-muted mb-0">
           Network science, the science of science, and systems: papers, preprints and ongoing projects.
         </p>
+        {%- assign links = site.site_config.social_links %}
+        {%- if links.scholar or links.orcid %}
+        <div class="research-profiles mt-3">
+          {%- if links.scholar %}
+          <a href="https://scholar.google.com/citations?user={{ links.scholar }}" class="btn btn-sm" target="_blank" rel="noopener noreferrer"><i class="bi bi-mortarboard-fill" aria-hidden="true"></i> Google Scholar</a>
+          {%- endif %}
+          {%- if links.orcid %}
+          <a href="https://orcid.org/{{ links.orcid }}" class="btn btn-sm" target="_blank" rel="noopener noreferrer"><span class="orcid-icon" aria-hidden="true">iD</span> ORCID</a>
+          {%- endif %}
+        </div>
+        {%- endif %}
       </header>
 
       <section class="mb-5" aria-labelledby="pubHeading">
