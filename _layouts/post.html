@@ -45,7 +45,7 @@ layout: default
 
       <!-- Post Content -->
       <div class="post-content">
-        {{ content }}
+        {{ content | replace: '<img src=', '<img loading="lazy" decoding="async" src=' }}
       </div>
 
       <!-- Post Footer -->

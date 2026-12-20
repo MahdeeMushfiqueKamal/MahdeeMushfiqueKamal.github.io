@@ -88,6 +88,14 @@ footer {
   color: var(--primary-color);
 }
 
+.orcid-icon {
+  display: inline-block;
+  min-width: 1em;
+  font-weight: 700;
+  font-size: 0.85em;
+  line-height: 1;
+}
+
 /* News section */
 .news-item {
   display: flex;
@@ -106,9 +114,6 @@ footer {
   flex: 1;
 }
 
-#more-news {
-  flex-direction: column;
-}
 
 /* Theme Toggle Button */
 .theme-toggle {
@@ -139,8 +144,25 @@ footer {
   color: var(--text-light) !important;
 }
 
-.nav-link:hover {
+.nav-link:hover,
+.nav-link.active {
   color: var(--primary-color) !important;
+}
+
+.nav-link.active {
+  font-weight: 600;
+}
+
+/* Smooth in-page scrolling, unless the visitor prefers reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Keep in-page targets clear of the fixed navbar */
+[id] {
+  scroll-margin-top: 5rem;
 }
 
 .navbar-toggler {

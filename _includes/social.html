@@ -1,15 +1,21 @@
 {%- assign links = site.site_config.social_links -%}
-<div class="social">
+<div class="social-links-home">
   {%- if links.github %}
-  <a class="icon-button" href="https://github.com/{{ links.github }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
+  <a href="https://github.com/{{ links.github }}" class="btn btn-outline-light btn-sm me-2 mb-2" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
+  {%- endif %}
+  {%- if links.scholar %}
+  <a href="https://scholar.google.com/citations?user={{ links.scholar }}" class="btn btn-outline-light btn-sm me-2 mb-2" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" title="Google Scholar"><i class="bi bi-mortarboard-fill" aria-hidden="true"></i></a>
+  {%- endif %}
+  {%- if links.orcid %}
+  <a href="https://orcid.org/{{ links.orcid }}" class="btn btn-outline-light btn-sm me-2 mb-2" target="_blank" rel="noopener noreferrer" aria-label="ORCID" title="ORCID"><span class="orcid-icon" aria-hidden="true">iD</span></a>
   {%- endif %}
   {%- if links.linkedIn %}
-  <a class="icon-button" href="https://linkedin.com/{{ links.linkedIn }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+  <a href="https://www.linkedin.com/{{ links.linkedIn }}" class="btn btn-outline-light btn-sm me-2 mb-2" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
   {%- endif %}
   {%- if links.twitter %}
-  <a class="icon-button" href="https://x.com/{{ links.twitter }}" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
+  <a href="https://x.com/{{ links.twitter }}" class="btn btn-outline-light btn-sm me-2 mb-2" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" title="X (Twitter)"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
   {%- endif %}
   {%- if links.facebook %}
-  <a class="icon-button" href="https://facebook.com/{{ links.facebook }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+  <a href="https://facebook.com/{{ links.facebook }}" class="btn btn-outline-light btn-sm me-2 mb-2" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
   {%- endif %}
 </div>
