@@ -4,186 +4,45 @@ title: Research
 permalink: research
 ---
 
-<div class="container py-5 mt-4" style="min-height: 100vh">
-  <div class="row">
-    <div class="col-lg-8 mx-auto">
-      <h1 class="visually-hidden">Research</h1>
-      <h2 class="h3 mb-4">Publications</h2>
+<div class="container py-5 mt-2" style="min-height: 100vh">
+  <div class="row justify-content-center">
+    <div class="col-lg-11 col-xl-10">
+      <header class="mb-5">
+        <h1 class="h2 mb-2">Research</h1>
+        <p class="text-muted mb-0">
+          Network science, the science of science, and systems: papers, preprints and ongoing projects.
+        </p>
+      </header>
 
-      {%- if site.data.publications.size > 0 -%} {%- for publication in
-      site.data.publications -%}
-      <article class="mb-4 pb-4">
-        <div class="row">
-          <!-- Thumbnail -->
-          <div class="col-md-3 col-sm-4">
-            {%- if publication.thumbnail -%}
-            <img
-              src="{{ publication.thumbnail | relative_url }}"
-              alt="{{ publication.title }}"
-              class="img-fluid rounded"
-            />
-            {%- else -%}
-            <div
-              class="bg-light rounded d-flex align-items-center justify-content-center"
-              style="height: 120px"
-            >
-              <i class="bi bi-file-text text-muted" style="font-size: 2rem"></i>
-            </div>
-            {%- endif -%}
-          </div>
-
-          <!-- Content -->
-          <div class="col-md-9 col-sm-8">
-            <h3 class="h4 mb-2">{{ publication.title | escape }}</h3>
-
-            {%- if publication.authors -%}
-            <p class="text-muted mb-1">
-              {{ publication.authors | normalize_whitespace }}
-            </p>
-            {%- endif -%}
-
-            {%- if publication.venue -%}
-            <p class="mb-1"><em>{{ publication.venue }}</em></p>
-            {%- endif -%}
-
-            <p class="text-muted mb-1">
-              {{ publication.details | strip_html | normalize_whitespace }}
-            </p>
-
-            <div
-              class="small text-muted d-flex align-items-center flex-wrap mb-2"
-            >
-              <span class="me-3">
-                <i class="bi bi-calendar3"></i> {{ publication.date }}
-              </span>
-
-              {%- if publication.tag -%}
-              <div class="d-flex align-items-center me-3">
-                <i class="bi bi-tags me-1"></i>
-                {%- assign tags = publication.tag | split: ' ' -%} {%- for tag
-                in tags -%}
-                <span class="badge bg-secondary me-1">{{ tag }}</span>
-                {%- endfor -%}
-              </div>
-              {%- endif -%} {%- if publication.links -%}
-              <div class="d-flex align-items-center">
-                <i class="bi bi-link-45deg me-1"></i>
-                {%- for link in publication.links -%}
-                <a
-                  href="{{ link.url }}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="me-2 text-muted"
-                >
-                  {{ link.title | strip_html | normalize_whitespace}}
-                </a>
-                {%- endfor -%}
-              </div>
-              {%- endif -%}
-            </div>
-          </div>
+      <section class="mb-5" aria-labelledby="pubHeading">
+        <h2 id="pubHeading" class="research-section-title">
+          Publications <span class="blog-count">{{ site.data.publications.size }}</span>
+        </h2>
+        {%- if site.data.publications.size > 0 %}
+        <div class="card-grid">
+          {%- for paper in site.data.publications %}
+          {% include paper-card.html paper=paper full=true %}
+          {%- endfor %}
         </div>
-      </article>
-      {%- endfor -%} {%- else -%}
-      <div class="text-center py-5">
-        <div class="mb-4">
-          <i class="bi bi-journal-text display-1 text-muted"></i>
+        {%- else %}
+        <p class="text-muted">No publications yet. Check back later for updates!</p>
+        {%- endif %}
+      </section>
+
+      <section aria-labelledby="projHeading">
+        <h2 id="projHeading" class="research-section-title">
+          Research Projects <span class="blog-count">{{ site.data.research_projects.size }}</span>
+        </h2>
+        {%- if site.data.research_projects.size > 0 %}
+        <div class="card-grid">
+          {%- for paper in site.data.research_projects %}
+          {% include paper-card.html paper=paper full=true %}
+          {%- endfor %}
         </div>
-        <h3 class="text-muted">No publications yet</h3>
-        <p class="text-muted">Check back later for updates!</p>
-      </div>
-      {%- endif -%}
-    </div>
-  </div>
-
-  <!-- Research Projects  -->
-  <div class="row">
-    <div class="col-lg-8 mx-auto">
-      <h2 class="h3 mb-4">Research Projects</h2>
-
-      {%- if site.data.research_projects.size > 0 -%} {%- for project in
-      site.data.research_projects -%}
-      <article class="mb-4 pb-4">
-        <div class="row">
-          <!-- Thumbnail -->
-          <div class="col-md-3 col-sm-4 mb-1">
-            {%- if project.thumbnail -%}
-            <img
-              src="{{ project.thumbnail | relative_url }}"
-              alt="{{ project.title }}"
-              class="img-fluid rounded"
-            />
-            {%- else -%}
-            <div
-              class="bg-light rounded d-flex align-items-center justify-content-center"
-              style="height: 120px"
-            >
-              <i class="bi bi-file-text text-muted" style="font-size: 2rem"></i>
-            </div>
-            {%- endif -%}
-          </div>
-
-          <!-- Content -->
-          <div class="col-md-9 col-sm-8">
-            <h3 class="h4 mb-2">{{ project.title | escape }}</h3>
-
-            {%- if project.authors -%}
-            <p class="text-muted mb-1">
-              {{ project.authors | normalize_whitespace }}
-            </p>
-            {%- endif -%}
-
-            {%- if project.venue -%}
-            <p class="mb-1"><em>{{ project.venue }}</em></p>
-            {%- endif -%}
-
-            <p class="text-muted mb-1">
-              {{ project.details | strip_html | normalize_whitespace }}
-            </p>
-
-            <div
-              class="small text-muted d-flex align-items-center flex-wrap mb-2"
-            >
-              {%- if project.date -%}
-              <span class="me-3">
-                <i class="bi bi-calendar3"></i> {{ project.date }}
-              </span>
-              {%- endif -%} {%- if project.tag -%}
-              <div class="d-flex align-items-center me-3">
-                <i class="bi bi-tags me-1"></i>
-                {%- assign tags = project.tag | split: ' ' -%} {%- for tag in
-                tags -%}
-                <span class="badge bg-secondary me-1">{{ tag }}</span>
-                {%- endfor -%}
-              </div>
-              {%- endif -%} {%- if project.links -%}
-              <div class="d-flex align-items-center">
-                <i class="bi bi-link-45deg me-1"></i>
-                {%- for link in project.links -%}
-                <a
-                  href="{{ link.url }}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="me-2 text-muted"
-                >
-                  {{ link.title | strip_html | normalize_whitespace}}
-                </a>
-                {%- endfor -%}
-              </div>
-              {%- endif -%}
-            </div>
-          </div>
-        </div>
-      </article>
-      {%- endfor -%} {%- else -%}
-      <div class="text-center py-5">
-        <div class="mb-4">
-          <i class="bi bi-journal-text display-1 text-muted"></i>
-        </div>
-        <h3 class="text-muted">No projects yet</h3>
-        <p class="text-muted">Check back later for updates!</p>
-      </div>
-      {%- endif -%}
+        {%- else %}
+        <p class="text-muted">No projects yet. Check back later for updates!</p>
+        {%- endif %}
+      </section>
     </div>
   </div>
 </div>

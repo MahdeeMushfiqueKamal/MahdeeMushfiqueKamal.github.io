@@ -1,32 +1,44 @@
 ---
 layout: default
 ---
+{%- assign words = content | number_of_words -%}
+{%- assign read_minutes = words | divided_by: 200 -%}
+{%- if read_minutes < 1 -%}{%- assign read_minutes = 1 -%}{%- endif -%}
 
-<article class="container py-5">
-  <div class="row justify-content-center">
-    <div class="col-lg-8 col-xl-7">
+<div class="container py-5">
+  <div class="row" id="postRow">
+    <article class="col-lg-8">
       <!-- Post Header -->
-      <header class="mb-5">
+      <header class="mb-4">
         <h1 class="display-6 mb-3">{{ page.title }}</h1>
 
         <!-- Post Meta -->
         <div class="post-meta mb-4">
           <div class="d-flex flex-wrap align-items-center text-muted small">
             <span class="me-3">
-              <i class="bi bi-calendar3 me-1"></i>
+              <i class="bi bi-calendar3 me-1" aria-hidden="true"></i>
               {{ page.date | date: "%B %d, %Y" }}
             </span>
-            
-            {% if page.categories %}
+
             <span class="me-3">
-              <i class="bi bi-folder me-1"></i>
+              <i class="bi bi-clock me-1" aria-hidden="true"></i>
+              {{ read_minutes }} min read
+            </span>
+
+            {% if page.categories.size > 0 %}
+            <span class="me-3">
+              <i class="bi bi-folder me-1" aria-hidden="true"></i>
               {% for category in page.categories %}
-                <span class="badge bg-secondary me-1">{{ category }}</span>
+                <span class="badge bg-secondary me-1">{{ category | replace: "-", " " }}</span>
               {% endfor %}
             </span>
             {% endif %}
           </div>
         </div>
+
+        {%- if page.image %}
+        <img class="post-cover" src="{{ page.image | relative_url }}" alt="{{ page.title | escape }}">
+        {%- endif %}
       </header>
 
       <!-- Post Content -->
@@ -39,25 +51,114 @@ layout: default
 
         <!-- Share Buttons -->
         <div class="post-share">
-          <h6 class="mb-2">Share this post:</h6>
+          <h2 class="h6 mb-2">Share this post:</h2>
           <div class="d-flex gap-2">
-            <a href="https://x.com/intent/post?url={{ page.url | absolute_url | url_encode }}&text={{ page.title | url_encode }}" 
+            <a href="https://x.com/intent/post?url={{ page.url | absolute_url | url_encode }}&text={{ page.title | url_encode }}"
                target="_blank" rel="noopener noreferrer"
                class="btn btn-outline-light btn-sm">
               <i class="bi bi-twitter-x" aria-hidden="true"></i> X
             </a>
-            <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url | url_encode }}" 
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url | url_encode }}"
                target="_blank" rel="noopener noreferrer"
                class="btn btn-outline-light btn-sm">
               <i class="bi bi-linkedin" aria-hidden="true"></i> LinkedIn
             </a>
-            <a href="mailto:?subject={{ page.title | url_encode }}&body={{ page.url | absolute_url | url_encode }}" 
+            <a href="mailto:?subject={{ page.title | url_encode }}&body={{ page.url | absolute_url | url_encode }}"
                class="btn btn-outline-light btn-sm">
               <i class="bi bi-envelope" aria-hidden="true"></i> Email
             </a>
           </div>
         </div>
       </footer>
-    </div>
+    </article>
+
+    <!-- Table of contents (filled by script) -->
+    <aside class="col-lg-3 offset-lg-1 d-none d-lg-block" id="tocAside">
+      <nav class="post-toc" aria-label="On this page">
+        <p class="post-toc-title">On this page</p>
+        <ul id="tocList"></ul>
+      </nav>
+    </aside>
   </div>
-</article>
+
+  <!-- Related posts -->
+  {%- assign primary_cat = page.categories | first -%}
+  {%- assign related = "" | split: "" -%}
+  {%- assign related_urls = "|" -%}
+  {%- for p in site.posts -%}
+    {%- if related.size >= 3 -%}{%- break -%}{%- endif -%}
+    {%- if p.url != page.url and primary_cat and p.categories contains primary_cat -%}
+      {%- assign related = related | push: p -%}
+      {%- assign related_urls = related_urls | append: p.url | append: "|" -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- for p in site.posts -%}
+    {%- if related.size >= 3 -%}{%- break -%}{%- endif -%}
+    {%- assign key = "|" | append: p.url | append: "|" -%}
+    {%- unless p.url == page.url or related_urls contains key -%}
+      {%- assign related = related | push: p -%}
+      {%- assign related_urls = related_urls | append: p.url | append: "|" -%}
+    {%- endunless -%}
+  {%- endfor -%}
+
+  {%- if related.size > 0 %}
+  <section class="related-posts mt-5 pt-4" aria-labelledby="relatedHeading">
+    <h2 id="relatedHeading" class="h4 mb-4">Keep reading</h2>
+    <div class="card-grid">
+      {%- for p in related %}
+      {% include post-card.html post=p %}
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+</div>
+
+<script>
+  (function () {
+    var content = document.querySelector('.post-content');
+    var aside = document.getElementById('tocAside');
+    var list = document.getElementById('tocList');
+    var headings = content ? content.querySelectorAll('h2[id], h3[id]') : [];
+
+    if (headings.length < 2) {
+      aside.remove();
+      document.getElementById('postRow').classList.add('justify-content-center');
+      return;
+    }
+
+    var links = {};
+    headings.forEach(function (h) {
+      var li = document.createElement('li');
+      if (h.tagName === 'H3') li.className = 'toc-sub';
+      var a = document.createElement('a');
+      a.href = '#' + h.id;
+      a.textContent = h.textContent;
+      li.appendChild(a);
+      list.appendChild(li);
+      links[h.id] = a;
+    });
+
+    var active = null;
+    function setActive(id) {
+      if (active === id) return;
+      if (active && links[active]) links[active].classList.remove('active');
+      active = id;
+      if (links[id]) links[id].classList.add('active');
+    }
+
+    // The current section is the last heading above the reading line.
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var current = headings[0].id;
+      headings.forEach(function (h) {
+        if (h.getBoundingClientRect().top < 140) current = h.id;
+      });
+      setActive(current);
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  })();
+</script>

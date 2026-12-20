@@ -1,6 +1,7 @@
 {%- assign paper = include.paper -%}
-<article class="card-tile">
-  <div class="card-cover card-cover-figure">
+{%- assign variant = paper.title | size | modulo: 3 %}
+<article class="card-tile paper-card">
+  <div class="card-cover{% if paper.thumbnail %} card-cover-figure{% else %} cover-{{ variant }}{% endif %}">
     {%- if paper.thumbnail %}
     <img src="{{ paper.thumbnail | relative_url }}" alt="" loading="lazy">
     {%- else %}
@@ -10,7 +11,7 @@
   <div class="card-text">
     <h3>{% if paper.links %}<a href="{{ paper.links[0].url }}" target="_blank" rel="noopener noreferrer">{{ paper.title | escape }}</a>{% else %}{{ paper.title | escape }}{% endif %}</h3>
     <p class="card-authors">{{ paper.authors | normalize_whitespace }}</p>
-    <p>{{ paper.venue }}</p>
+    <p class="card-venue">{{ paper.venue }}</p>
     {%- if include.full %}
     <details>
       <summary>Abstract</summary>
