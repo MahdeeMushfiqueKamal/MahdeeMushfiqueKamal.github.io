@@ -3,6 +3,7 @@ layout: post
 title: The Full-Stack PM - Anuj Rathi
 categories: product-management
 excerpt: My notes from the Lenny's Podcast episode with Anuj Rathi, covering product management in India, the 4 BB framework, the skills needed to become a better PM, and why leaders fail.
+image: assets/images/notes/full-stack-pm/full-stack-pm-banner.png
 ---
 
 These are my notes from the Lenny's Podcast episode with Anuj Rathi (Swiggy, Jupiter Money, Flipkart). Here is the [link](https://www.youtube.com/watch?v=1sClhfuCxP0).
