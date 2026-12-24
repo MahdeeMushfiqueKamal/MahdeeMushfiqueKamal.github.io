@@ -151,7 +151,7 @@
           {% for item in site.site_config.navigation %}
           {%- assign is_current = false -%}
           {%- if current_path == item.url -%}{%- assign is_current = true -%}{%- endif -%}
-          {%- if page.layout == 'post' and item.url == '/blog' -%}{%- assign is_current = true -%}{%- endif %}
+          {%- if page.layout == 'post' and item.url == '/notes' -%}{%- assign is_current = true -%}{%- endif %}
           <li class="nav-item">
             <a class="nav-link{% if is_current %} active{% endif %}" href="{{ item.url | relative_url }}"{% if current_path == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
           </li>

@@ -500,7 +500,7 @@ footer {
 }
 /* CV PAGE ends */
 
-/* ===== Blog cards (used by /blog and related posts) ===== */
+/* ===== Note cards (used by /notes and related notes) ===== */
 .card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -735,7 +735,7 @@ footer {
   color: var(--primary-color);
 }
 
-/* ===== /blog page ===== */
+/* ===== /notes page ===== */
 .blog-count {
   display: inline-block;
   margin-left: 0.5rem;

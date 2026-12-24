@@ -22,8 +22,8 @@ site_config:
       url: "/cv"
     - title: Research
       url: "/research"
-    - title: Blog
-      url: "/blog"
+    - title: Notes
+      url: "/notes"
 
   social_links:
     twitter: mahdee_kamal

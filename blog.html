@@ -1,117 +1,18 @@
 ---
-layout: default
-title: Blog
+layout: null
 permalink: blog
+sitemap: false
 ---
-
-<div class="container py-5 mt-2" style="min-height: 100vh;">
-  <div class="row justify-content-center">
-    <div class="col-lg-11 col-xl-10">
-      <header class="blog-header mb-4">
-        <h1 class="h2 mb-2">Blog</h1>
-        <p class="text-muted mb-0">
-          Notes and essays on AI, product management, research and the things I'm learning along the way.
-          <span class="blog-count">{{ site.posts.size }} posts</span>
-        </p>
-      </header>
-
-      {%- if site.posts.size > 0 %}
-      <!-- Search -->
-      <div class="blog-search mb-3">
-        <i class="bi bi-search" aria-hidden="true"></i>
-        <input type="search" id="postSearch" placeholder="Search posts" aria-label="Search posts" autocomplete="off">
-      </div>
-
-      <!-- Category filter -->
-      <div class="filter-chips mb-4" role="group" aria-label="Filter posts by category">
-        <button type="button" class="chip active" data-filter="" aria-pressed="true">All</button>
-        {%- assign cats = site.categories | sort -%}
-        {%- for cat in cats %}
-        <button type="button" class="chip" data-filter="{{ cat[0] | escape }}" aria-pressed="false">
-          {{ cat[0] | replace: "-", " " }} <span class="chip-count">{{ cat[1].size }}</span>
-        </button>
-        {%- endfor %}
-      </div>
-
-      <h2 class="visually-hidden">All posts</h2>
-      <div class="card-grid" id="postGrid">
-        {%- for post in site.posts %}
-        {% include post-card.html post=post %}
-        {%- endfor %}
-      </div>
-      <p class="text-muted mt-4" id="noResults" hidden>No posts match your search.</p>
-
-      <!-- Subscribe -->
-      <div class="blog-subscribe mt-5 pt-4">
-        <span class="text-muted">Want new posts in your feed reader?</span>
-        <a class="rss-link" href="{{ '/feed.xml' | relative_url }}">
-          <i class="bi bi-rss-fill" aria-hidden="true"></i> Subscribe via RSS
-        </a>
-      </div>
-      {%- else %}
-      <div class="text-center py-5">
-        <div class="mb-4">
-          <i class="bi bi-journal-text display-1 text-muted"></i>
-        </div>
-        <h2 class="h3 text-muted">No blog posts yet</h2>
-        <p class="text-muted">Check back later for updates!</p>
-      </div>
-      {%- endif %}
-    </div>
-  </div>
-</div>
-
-<script>
-  (function () {
-    var chips = document.querySelectorAll('.filter-chips .chip');
-    var items = document.querySelectorAll('#postGrid .card-tile');
-    var input = document.getElementById('postSearch');
-    var noResults = document.getElementById('noResults');
-    if (!items.length) return;
-
-    var category = '';
-    var index = {}; // pathname -> searchable text
-
-    // Start with what the cards already show; add full post text from search.json.
-    items.forEach(function (el) {
-      el._path = new URL(el.querySelector('h3 a').href).pathname;
-      el._text = el.textContent.toLowerCase();
-    });
-    fetch('{{ "/search.json" | relative_url }}')
-      .then(function (r) { return r.json(); })
-      .then(function (posts) {
-        posts.forEach(function (p) {
-          index[p.url] = [p.title, p.excerpt, p.content, p.categories.join(' ')].join(' ').toLowerCase();
-        });
-        apply();
-      })
-      .catch(function () {});
-
-    function apply() {
-      var terms = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
-      var visible = 0;
-      items.forEach(function (el) {
-        var cats = el.getAttribute('data-categories').split('|');
-        var text = index[el._path] || el._text;
-        var show = (!category || cats.indexOf(category) !== -1) &&
-          terms.every(function (t) { return text.indexOf(t) !== -1; });
-        el.hidden = !show;
-        if (show) visible++;
-      });
-      noResults.hidden = visible > 0;
-    }
-
-    chips.forEach(function (chip) {
-      chip.addEventListener('click', function () {
-        category = chip.getAttribute('data-filter');
-        chips.forEach(function (c) {
-          var on = c === chip;
-          c.classList.toggle('active', on);
-          c.setAttribute('aria-pressed', on ? 'true' : 'false');
-        });
-        apply();
-      });
-    });
-    input.addEventListener('input', apply);
-  })();
-</script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Moved to Notes</title>
+  <link rel="canonical" href="{{ '/notes' | absolute_url }}">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0; url={{ '/notes' | relative_url }}">
+</head>
+<body>
+  <p>This page has moved to <a href="{{ '/notes' | relative_url }}">Notes</a>.</p>
+</body>
+</html>
