@@ -3,7 +3,7 @@ layout: post
 title: Key PM Terms and Concepts
 categories: product-management
 excerpt: A glossary of key product management terms, covering strategy, product planning, customer understanding, execution and metrics.
-image: assets/images/blog/startup_metrics.png
+image: assets/images/notes/startup_metrics.png
 ---
 
 ## Foundational Strategy & Vision
@@ -65,7 +65,7 @@ image: assets/images/blog/startup_metrics.png
 - **Net Promoter Score (NPS)**: Measurement of customer loyalty and satisfaction.
 - **AARRR Framework** (Acquisition, Activation, Retention, Referral, Revenue): Metrics for growth.
 
-![Infographic titled Types of Startup Metrics, defining 24 metrics such as MRR, ARR, LTV, CAC, DAU, MAU, churn and burn rate]({{ "/assets/images/blog/startup_metrics.png" | relative_url }}){: .img-fluid}
+![Infographic titled Types of Startup Metrics, defining 24 metrics such as MRR, ARR, LTV, CAC, DAU, MAU, churn and burn rate]({{ "/assets/images/notes/startup_metrics.png" | relative_url }}){: .img-fluid}
 
 *Original by Anna Vital & AdiomaApp, infographic redesign by agrassoblog.org.*
 

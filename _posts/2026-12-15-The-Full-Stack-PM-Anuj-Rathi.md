@@ -5,7 +5,7 @@ categories: product-management
 excerpt: My notes from the Lenny's Podcast episode with Anuj Rathi, covering product management in India, the 4 BB framework, the skills needed to become a better PM, and why leaders fail.
 ---
 
-This blog post is my notes from the Lenny's Podcast episode with Anuj Rathi (Swiggy, Jupiter Money, Flipkart). Here is the [link](https://www.youtube.com/watch?v=1sClhfuCxP0).
+These are my notes from the Lenny's Podcast episode with Anuj Rathi (Swiggy, Jupiter Money, Flipkart). Here is the [link](https://www.youtube.com/watch?v=1sClhfuCxP0).
 
 ## India-based Product Management
 

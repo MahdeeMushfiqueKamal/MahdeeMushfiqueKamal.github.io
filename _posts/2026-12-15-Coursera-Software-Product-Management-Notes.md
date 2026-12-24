@@ -3,7 +3,7 @@ layout: post
 title: Notes from Coursera's Software Product Management Specialization
 categories: product-management
 excerpt: My notes from the five courses of the Software Product Management Specialization on Coursera, covering agile practices, requirements, planning, reviews and metrics.
-image: assets/images/blog/spm/spiral-model.png
+image: assets/images/notes/spm/spiral-model.png
 ---
 
 These are my notes from the [Software Product Management Specialization](https://www.coursera.org/specializations/product-management) on Coursera. The diagrams are from my course notes and come largely from the course materials.
@@ -73,7 +73,7 @@ These are my notes from the [Software Product Management Specialization](https:/
 
 ### Introduction
 
-![Hierarchy: a process contains phases, a phase contains activities, an activity contains tasks]({{ "/assets/images/blog/spm/process-hierarchy.png" | relative_url }}){: .img-fluid}
+![Hierarchy: a process contains phases, a phase contains activities, an activity contains tasks]({{ "/assets/images/notes/spm/process-hierarchy.png" | relative_url }}){: .img-fluid}
 
 - **Process**: Processes are models that we use to organize the work of a software product into distinct **phases** or stages.
   - A software life cycle process covers the entire spectrum of software development, from the product's initial conception to its eventual retirement.
@@ -88,7 +88,7 @@ These are my notes from the [Software Product Management Specialization](https:/
 - **Practices**: Tactics used to run a process smoothly.
 - **Methodology**: A set of practices.
 
-![An activity contains tasks, a role performs a task, and a task consumes resources, produces work products and uses work products]({{ "/assets/images/blog/spm/task-relationships.png" | relative_url }}){: .img-fluid}
+![An activity contains tasks, a role performs a task, and a task consumes resources, produces work products and uses work products]({{ "/assets/images/notes/spm/task-relationships.png" | relative_url }}){: .img-fluid}
 
 Key distinction, processes vs. practices:
 
@@ -101,21 +101,21 @@ Each phase happens sequentially, and never loops back or repeats. Examples:
 
 **Waterfall Model**
 
-![Waterfall model: requirements, design, implementation, verification and maintenance in sequence]({{ "/assets/images/blog/spm/waterfall-model.png" | relative_url }}){: .img-fluid}
+![Waterfall model: requirements, design, implementation, verification and maintenance in sequence]({{ "/assets/images/notes/spm/waterfall-model.png" | relative_url }}){: .img-fluid}
 
 **V Model**
 
-![V model: each development phase on the left is paired with a testing phase on the right, with coding at the bottom]({{ "/assets/images/blog/spm/v-model.png" | relative_url }}){: .img-fluid}
+![V model: each development phase on the left is paired with a testing phase on the right, with coding at the bottom]({{ "/assets/images/notes/spm/v-model.png" | relative_url }}){: .img-fluid}
 
 **Sawtooth Model**
 
-![Sawtooth model: work alternates between client-facing steps such as prototypes and internal steps such as analysis, design and implementation]({{ "/assets/images/blog/spm/sawtooth-model.png" | relative_url }}){: .img-fluid}
+![Sawtooth model: work alternates between client-facing steps such as prototypes and internal steps such as analysis, design and implementation]({{ "/assets/images/notes/spm/sawtooth-model.png" | relative_url }}){: .img-fluid}
 
 ### Iterative Models
 
 **Spiral Model**
 
-![Spiral model with four quadrants: determine objectives, identify and resolve risks, develop and test, plan the next iteration]({{ "/assets/images/blog/spm/spiral-model.png" | relative_url }}){: .img-fluid}
+![Spiral model with four quadrants: determine objectives, identify and resolve risks, develop and test, plan the next iteration]({{ "/assets/images/notes/spm/spiral-model.png" | relative_url }}){: .img-fluid}
 
 - Four quadrants of the spiral model:
   1. Planning (determining objectives, alternatives, constraints)
@@ -133,7 +133,7 @@ Each phase happens sequentially, and never loops back or repeats. Examples:
 
 **Unified Process Model**
 
-![Unified process: effort on each discipline across the inception, elaboration, construction and transition phases]({{ "/assets/images/blog/spm/unified-process.png" | relative_url }}){: .img-fluid}
+![Unified process: effort on each discipline across the inception, elaboration, construction and transition phases]({{ "/assets/images/notes/spm/unified-process.png" | relative_url }}){: .img-fluid}
 
 - Activities can happen in parallel, within a phase and across phases.
 - Consists of iterative phases:
@@ -551,7 +551,7 @@ Uncertainty in different models:
 - Waterfall: ends uncertainty reduces quickly
 - Ad hoc: means uncertainty reduces quickly
 
-![Ends uncertainty plotted against means uncertainty for agile, waterfall and ad hoc processes]({{ "/assets/images/blog/spm/uncertainty-by-process.jpg" | relative_url }}){: .img-fluid}
+![Ends uncertainty plotted against means uncertainty for agile, waterfall and ad hoc processes]({{ "/assets/images/notes/spm/uncertainty-by-process.jpg" | relative_url }}){: .img-fluid}
 
 ### Work Breakdown Structure (WBS)
 
@@ -583,7 +583,7 @@ Estimate ≠ Target ≠ Commitment
 
 ### Gantt Chart
 
-![Example Gantt chart with six tasks as horizontal bars along a timeline]({{ "/assets/images/blog/spm/gantt-chart.png" | relative_url }}){: .img-fluid}
+![Example Gantt chart with six tasks as horizontal bars along a timeline]({{ "/assets/images/notes/spm/gantt-chart.png" | relative_url }}){: .img-fluid}
 
 - Rows: tasks with dependency links
 - Columns: time-box / sprint
@@ -592,7 +592,7 @@ Estimate ≠ Target ≠ Commitment
 
 The cone of uncertainty:
 
-![The cone of uncertainty: variability of estimations narrows from initial project definition until the project is done]({{ "/assets/images/blog/spm/cone-of-uncertainty.png" | relative_url }}){: .img-fluid}
+![The cone of uncertainty: variability of estimations narrows from initial project definition until the project is done]({{ "/assets/images/notes/spm/cone-of-uncertainty.png" | relative_url }}){: .img-fluid}
 
 - **Bottom-up approach**: Use the WBS to find the list of tasks, then sum up the estimates for the individual tasks.
 - **Analogy technique**: Estimate using similar projects (the team must be the same).
@@ -600,7 +600,7 @@ The cone of uncertainty:
 
 Estimate range:
 
-![Formulas: Te = (To + 4Tm + Tp) / 6 and sigma = (Tp - To) / 6. Te plus or minus one sigma has 68.3% likelihood, and plus or minus two sigma has 95.5% likelihood]({{ "/assets/images/blog/spm/estimate-range.png" | relative_url }}){: .img-fluid}
+![Formulas: Te = (To + 4Tm + Tp) / 6 and sigma = (Tp - To) / 6. Te plus or minus one sigma has 68.3% likelihood, and plus or minus two sigma has 95.5% likelihood]({{ "/assets/images/notes/spm/estimate-range.png" | relative_url }}){: .img-fluid}
 
 - To = Optimistic time
 - Tp = Pessimistic time
@@ -616,7 +616,7 @@ Estimate range:
 
 **CPM chart (Critical Path Method)**
 
-![Critical path method chart for cooking a pasta, meatball and salad dinner, with a duration on each task]({{ "/assets/images/blog/spm/cpm-chart.png" | relative_url }}){: .img-fluid}
+![Critical path method chart for cooking a pasta, meatball and salad dinner, with a duration on each task]({{ "/assets/images/notes/spm/cpm-chart.png" | relative_url }}){: .img-fluid}
 
 - Critical path: path from start to finish with the maximum estimate
 - Critical tasks: tasks on the critical path
@@ -675,15 +675,15 @@ Common causes of project failure:
 
 **Impact-likelihood matrix**: We should address high-impact, high-likelihood issues first.
 
-![Three by three matrix of impact against likelihood, with high impact and high likelihood as top priority]({{ "/assets/images/blog/spm/impact-likelihood-matrix.png" | relative_url }}){: .img-fluid}
+![Three by three matrix of impact against likelihood, with high impact and high likelihood as top priority]({{ "/assets/images/notes/spm/impact-likelihood-matrix.png" | relative_url }}){: .img-fluid}
 
 **Risk-value matrix**: The best practice is to work on high-value, high-risk features first, because high-risk features may cause the project to be cancelled.
 
-![Three by three matrix of risk against value, with high risk and high value as top priority]({{ "/assets/images/blog/spm/risk-value-matrix.png" | relative_url }}){: .img-fluid}
+![Three by three matrix of risk against value, with high risk and high value as top priority]({{ "/assets/images/notes/spm/risk-value-matrix.png" | relative_url }}){: .img-fluid}
 
 **Risk management plan**:
 
-![Example risk management plan table with risk ID, description, category, risk indicators and action plan]({{ "/assets/images/blog/spm/risk-management-plan.png" | relative_url }}){: .img-fluid}
+![Example risk management plan table with risk ID, description, category, risk indicators and action plan]({{ "/assets/images/notes/spm/risk-management-plan.png" | relative_url }}){: .img-fluid}
 
 ### Reading Materials
 
@@ -772,7 +772,7 @@ Common causes of project failure:
 
 Stages of a software inspection:
 
-![Software inspection stages: planning, overview meeting, preparation, inspection meeting, rework and follow-up, with follow-up looping back to rework]({{ "/assets/images/blog/spm/software-inspection.png" | relative_url }}){: .img-fluid}
+![Software inspection stages: planning, overview meeting, preparation, inspection meeting, rework and follow-up, with follow-up looping back to rework]({{ "/assets/images/notes/spm/software-inspection.png" | relative_url }}){: .img-fluid}
 
 Criteria for requirements review / inspection: ambiguity, consistency, completeness.
 
@@ -855,7 +855,7 @@ Defect analysis is a way to assess the quality of a product by analyzing the num
 
 ### Release Burndown
 
-![Release burndown chart: story points remaining per sprint, with added and removed story points and a prediction line reaching zero at sprint 7]({{ "/assets/images/blog/spm/release-burndown.png" | relative_url }}){: .img-fluid}
+![Release burndown chart: story points remaining per sprint, with added and removed story points and a prediction line reaching zero at sprint 7]({{ "/assets/images/notes/spm/release-burndown.png" | relative_url }}){: .img-fluid}
 
 - Bar/line chart: total story points remaining at the beginning of the sprint vs. sprint number
 - Prediction line shows expected completion
@@ -865,7 +865,7 @@ Defect analysis is a way to assess the quality of a product by analyzing the num
 
 ### Iteration Burndown
 
-![Iteration burndown chart for sprint 3: hours remaining per day compared with the ideal straight line]({{ "/assets/images/blog/spm/iteration-burndown.png" | relative_url }}){: .img-fluid}
+![Iteration burndown chart for sprint 3: hours remaining per day compared with the ideal straight line]({{ "/assets/images/notes/spm/iteration-burndown.png" | relative_url }}){: .img-fluid}
 
 - Tracks hours remaining vs. days within a sprint
 - Updated daily (usually during the Daily Scrum)

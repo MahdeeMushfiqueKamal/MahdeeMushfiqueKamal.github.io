@@ -7,17 +7,17 @@ permalink: notes
 <div class="container py-5 mt-2" style="min-height: 100vh;">
   <div class="row justify-content-center">
     <div class="col-lg-11 col-xl-10">
-      <header class="blog-header mb-4">
+      <header class="notes-header mb-4">
         <h1 class="h2 mb-2">Notes</h1>
         <p class="text-muted mb-0">
           My notes from books, podcasts, talks and courses on AI, product management and research, plus the odd essay of my own.
-          <span class="blog-count">{{ site.posts.size }} notes</span>
+          <span class="count-badge">{{ site.posts.size }} notes</span>
         </p>
       </header>
 
       {%- if site.posts.size > 0 %}
       <!-- Search -->
-      <div class="blog-search mb-3">
+      <div class="notes-search mb-3">
         <i class="bi bi-search" aria-hidden="true"></i>
         <input type="search" id="postSearch" placeholder="Search notes" aria-label="Search notes" autocomplete="off">
       </div>
@@ -42,7 +42,7 @@ permalink: notes
       <p class="text-muted mt-4" id="noResults" hidden>No notes match your search.</p>
 
       <!-- Subscribe -->
-      <div class="blog-subscribe mt-5 pt-4">
+      <div class="notes-subscribe mt-5 pt-4">
         <span class="text-muted">Want new notes in your feed reader?</span>
         <a class="rss-link" href="{{ '/feed.xml' | relative_url }}">
           <i class="bi bi-rss-fill" aria-hidden="true"></i> Subscribe via RSS

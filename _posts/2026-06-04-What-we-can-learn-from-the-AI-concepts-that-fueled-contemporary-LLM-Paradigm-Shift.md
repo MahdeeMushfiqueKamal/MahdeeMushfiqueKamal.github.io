@@ -3,10 +3,10 @@ layout: post
 title: What We Can Learn from the AI Concepts That Fueled the Contemporary LLM Paradigm Shift
 categories: self-reflection
 excerpt: What humans can learn from the ideas that made modern LLMs work, from pretraining and fine-tuning to RAG, RLHF, distillation and continual learning, applied to how we learn and grow.
-image: assets/images/blog/human_ai.jpg
+image: assets/images/notes/human_ai.jpg
 ---
 
-This blog post is inspired by a video from Varun Mayya ([link](https://youtu.be/TT385EFm6jM)). The neural network conceptualized in the 50s — which acts as the backbone of modern AI — was actually designed by observing biological neurons. Decades later, we scraped the whole internet, invented transformer architecture, RLHF, distillation, etc., and made incredible progress. Now, can we humans become better by using the frameworks that made AI better?
+This note is inspired by a video from Varun Mayya ([link](https://youtu.be/TT385EFm6jM)). The neural network conceptualized in the 50s — which acts as the backbone of modern AI — was actually designed by observing biological neurons. Decades later, we scraped the whole internet, invented transformer architecture, RLHF, distillation, etc., and made incredible progress. Now, can we humans become better by using the frameworks that made AI better?
 
 ## Pretraining
 

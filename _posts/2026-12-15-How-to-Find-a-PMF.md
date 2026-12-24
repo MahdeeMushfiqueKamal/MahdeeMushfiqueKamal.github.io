@@ -5,7 +5,7 @@ categories: product-management
 excerpt: My notes from David Rusenko's YC talk on finding Product-Market Fit, covering the phases of a product, creating a new market, building a remarkable product, and the metrics to focus on.
 ---
 
-This blog post is my notes from David Rusenko's YC talk "How To Find Product Market Fit" ([link](https://youtu.be/0LNQxT9LvM0)). PMF stands for Product-Market Fit.
+These are my notes from David Rusenko's YC talk "How To Find Product Market Fit" ([link](https://youtu.be/0LNQxT9LvM0)). PMF stands for Product-Market Fit.
 
 > YC Mantra: Make something that people want.
 
