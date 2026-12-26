@@ -13,7 +13,7 @@ In my mind the better name of this book could have been 'The Art Of Giving A F\*
 <!-- Chapter 1 -->
 - **Feedback Loop From Hell**: A psychological cycle in which you become frustrated or anxious about your own negative emotions, creating even more negativity. For example, 'You feel bad → You feel bad about feeling bad → You feel even worse.' Manson's central idea is to stop caring so much about feeling bad -- not every negative emotion needs to become another problem to solve.
 
-- **Backwards Law**: The desire for more positive experience is itself a negative experience. For example: The more you try to become rich, the poorer you become. 
+- **Backwards Law**: The desire for more positive experience is itself a negative experience. For example: The more desperately you pursue happiness, the less happy you become.
 
   Paradoxically, the acceptance of one's negative experience is itself a positive experience. Everything worthwhile in life is won through surmounting the associated negative experience. 
 
@@ -22,7 +22,7 @@ In my mind the better name of this book could have been 'The Art Of Giving A F\*
 
   Learn to sustain the pain you have chosen. When you choose a new value, you are choosing to introduce a new form of pain into your life. Relish it, savor it, welcome it with open arms; and then act despite it. 
 
-- **Emotions are overrated:** Due to 'Hedonic Adaptation' our positive experiences don't give the emotional high once we get habituated to them. On the other hand, some of the most difficult and stressful moments of our lives also end up being the most formative and motivating. 
+- **Don't Let Emotions Dictate Your Actions:** Due to 'Hedonic Adaptation' our positive experiences don't give the emotional high once we get habituated to them. On the other hand, some of the most difficult and stressful moments of our lives also end up being the most formative and motivating.
 
 
 - **Denial and Victim-mentality**: We feel happy by solving our problems. However, for some people this happiness doesn't arrive because they deny that the problem exists in the first place. Or they believe there is nothing they can do to solve their problems. 
@@ -45,7 +45,7 @@ In my mind the better name of this book could have been 'The Art Of Giving A F\*
 - **Do Something:** "If you are stuck on a problem, don't sit there and think about it; just start working on it. Even if you don't know what you are doing, the simple act of working on it will eventually cause the right idea to show up in your head." `Action -> Inspiration -> Motivation`
 
 <!-- Ch 8 -->
-- **The Importance of Saying No:** By nature, values are opposite (ref: Schwartz's Values Wheel), so the act of choosing a value requires rejecting the alternative values. For example: If I am choosing to judge myself based on 'my ability to have open and accepting friendships', then I should reject 'backbiting my friends behind their back'. 
+- **The Importance of Saying No:** By nature, values often conflict (ref: Schwartz's Values Wheel), so the act of choosing a value requires rejecting the alternative values. For example: If I am choosing to judge myself based on 'my ability to have open and accepting friendships', then I should reject 'backbiting my friends behind their back'.
 
 
 - **The acceptance of Death:** The thought of your own death strips away the entitlement, encourages you to create a legacy, care about things bigger than yourself, and makes accepting failure and rejection easy. 
